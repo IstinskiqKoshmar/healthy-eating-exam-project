@@ -1,0 +1,6 @@
+@model CatalogItem
+@{ ViewData["Title"] = Model.Title; }
+<section class="page-head compact"><div class="eyebrow">@Model.Category.Name · @Model.TopicGroup.Name</div><h1>@Model.Title</h1><p>@Model.ShortDescription</p></section>
+<section class="details-card"><div class="details-hero"><div class="image-tile">@Model.Tag</div><div><span class="pill">⭐ @Model.Rating.ToString("0.0")</span><span class="pill">@Model.SecondaryInfo</span><h2>Описание</h2><p>@Model.Details</p><a class="primary" asp-controller="SavedPlans" asp-action="Add" asp-route-catalogItemId="@Model.Id">Запази</a><a class="secondary" asp-action="Index">Назад</a></div></div>
+<dl><div><dt>Категория</dt><dd>@Model.Category.Name</dd></div><div><dt>Цел</dt><dd>@Model.TopicGroup.Name</dd></div><div><dt>Калории</dt><dd>@Model.NumericValue kcal</dd></div><div><dt>Основна информация</dt><dd>@Model.MainInfo</dd></div><div><dt>Избрано</dt><dd>@(Model.IsFeatured ? "Да" : "Не")</dd></div><div><dt>Достъпно</dt><dd>@(Model.IsAccessible ? "Да" : "Не")</dd></div></dl>
+<h3>Мнения</h3>@foreach (var review in Model.Reviews) { <p><strong>@review.AuthorName</strong> - ⭐ @review.Rating<br />@review.Comment</p> }</section>

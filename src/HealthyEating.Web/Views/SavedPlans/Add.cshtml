@@ -1,0 +1,3 @@
+@model SaveItemViewModel
+@{ ViewData["Title"] = "Запазване"; }
+<section class="form-page"><h1>Запази „@Model.CatalogItem.Title“</h1><p>@Model.CatalogItem.ShortDescription</p><form asp-action="Add" method="post"><input type="hidden" asp-for="CatalogItemId" /><div class="form-grid"><label>Име <input asp-for="VisitorName" placeholder="Богомил Иринчев" /></label><label>Имейл <input asp-for="Email" placeholder="example@email.com" /></label><label>Дата <input asp-for="PlannedDate" type="date" /></label><label class="wide">Бележки <textarea asp-for="Notes"></textarea></label></div><button class="primary" type="submit">Запази</button><a class="secondary" asp-controller="Items" asp-action="Details" asp-route-id="@Model.CatalogItemId">Назад</a></form></section>

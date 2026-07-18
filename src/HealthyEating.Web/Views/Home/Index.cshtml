@@ -1,0 +1,45 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Начало";
+}
+<section class="hero">
+    <div>
+        <div class="eyebrow">Портфолио проект</div>
+        <h1>Здравословно хранене</h1>
+        <p>Идеи за балансирани храни, цели и дневни менюта.</p>
+    </div>
+    <div class="postcard"><div class="icon">★</div><div class="line"></div><span>C#</span><b>SQL</b></div>
+</section>
+<div class="search-shell">
+    <form class="search-form" asp-controller="Home" asp-action="Search" method="get">
+        <div class="search-grid">
+            <label>Търсене <input name="query" placeholder="име, категория или ключова дума" /></label>
+            <label>Категория <select name="categoryId"><option value="">Всички</option>@foreach (var category in Model.Categories) { <option value="@category.Id">@category.Name</option> }</select></label>
+            <label>Цел <select name="topicGroupId"><option value="">Всички</option>@foreach (var group in Model.TopicGroups) { <option value="@group.Id">@group.Name</option> }</select></label>
+            <label>Подредба <select name="sort"><option value="rating">Оценка</option><option value="name">Име</option><option value="value">Калории</option></select></label>
+            <label class="check"><input type="checkbox" name="featuredOnly" value="true" /> Само избрани</label>
+            <button class="primary" type="submit">Търси →</button>
+        </div>
+    </form>
+</div>
+<section class="section">
+    <div class="section-title"><div><div class="eyebrow">Препоръчани</div><h2>Популярни храни</h2></div><a asp-controller="Items" asp-action="Index">Виж всички →</a></div>
+    <div class="card-grid">
+        @foreach (var item in Model.FeaturedItems)
+        {
+            <article class="info-card">
+                <div class="image-tile">@item.Tag</div>
+                <div class="meta"><span class="pill">@item.Category.Name</span><span class="pill">@item.TopicGroup.Name</span></div>
+                <h3>@item.Title</h3>
+                <p>@item.ShortDescription</p>
+                <div class="price"><span>⭐ @item.Rating.ToString("0.0")</span><a asp-controller="Items" asp-action="Details" asp-route-id="@item.Id">Детайли</a></div>
+            </article>
+        }
+    </div>
+    <div class="stats">
+        <div><b>@Model.ItemCount</b><span>храни</span></div>
+        <div><b>@Model.Categories.Count</b><span>категории</span></div>
+        <div><b>@Model.TopicGroups.Count</b><span>Цел</span></div>
+        <div><b>@Model.SavedCount</b><span>записани</span></div>
+    </div>
+</section>

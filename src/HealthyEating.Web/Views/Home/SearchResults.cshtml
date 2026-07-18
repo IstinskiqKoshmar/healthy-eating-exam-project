@@ -1,0 +1,19 @@
+@model SearchResultsViewModel
+@{
+    ViewData["Title"] = "Резултати";
+}
+<section class="page-head compact"><div class="eyebrow">Търсене</div><h1>Намерени записи: @Model.Items.Count</h1><p>Резултати за приложението „Здравословно хранене“.</p></section>
+<section class="content-wrap">
+@if (!Model.Items.Any()) { <div class="empty">Няма намерени резултати.</div> }
+else {
+    foreach (var item in Model.Items)
+    {
+        <article class="result-row">
+            <div><small>@item.Category.Name · @item.TopicGroup.Name</small><b>@item.Title</b><small>@item.ShortDescription</small></div>
+            <div><small>Калории</small><b>@item.NumericValue kcal</b></div>
+            <div><small>Информация</small><b>@item.MainInfo</b></div>
+            <div class="result-actions"><small>⭐ @item.Rating.ToString("0.0")</small><a class="primary small" asp-controller="Items" asp-action="Details" asp-route-id="@item.Id">Детайли</a></div>
+        </article>
+    }
+}
+</section>

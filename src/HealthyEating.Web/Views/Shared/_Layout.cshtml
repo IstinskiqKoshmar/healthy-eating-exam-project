@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Здравословно хранене</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">BG</span> Здравословно хранене</a>
+    <nav>
+        <a asp-controller="Home" asp-action="Index">Начало</a>
+        <a asp-controller="Items" asp-action="Index">Храни</a>
+        <a asp-controller="Categories" asp-action="Index">Категории</a>
+        <a asp-controller="Groups" asp-action="Index">Цел</a>
+        <a asp-controller="SavedPlans" asp-action="Index">Запазени</a>
+    </nav>
+</header>
+<main>@RenderBody()</main>
+<footer>
+    <div><strong>Здравословно хранене</strong><br />Учебно приложение с C# и SQL.</div>
+    <div>Богомил Иринчев · XI Е · 2026</div>
+</footer>
+</body>
+</html>

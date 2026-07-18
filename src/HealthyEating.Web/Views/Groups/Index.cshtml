@@ -1,0 +1,11 @@
+@model IReadOnlyList<TopicGroup>
+@{
+    ViewData["Title"] = "Цел";
+}
+<section class="page-head compact"><div class="eyebrow">Цел</div><h1>Цел</h1><p>Допълнително групиране на съдържанието.</p></section>
+<section class="content-wrap"><div class="card-grid">
+@foreach (var group in Model)
+{
+    <article class="info-card"><div class="image-tile">@group.Name</div><span class="pill">@group.Focus</span><h3>@group.Name</h3><p>@group.Description</p><div class="price"><span>@group.CatalogItems.Count записа</span><a asp-controller="Home" asp-action="Search" asp-route-topicGroupId="@group.Id">Виж</a></div></article>
+}
+</div></section>

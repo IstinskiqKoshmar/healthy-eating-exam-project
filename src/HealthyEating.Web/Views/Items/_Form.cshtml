@@ -1,0 +1,18 @@
+@model CatalogItem
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="form-grid">
+    <label>Име <input asp-for="Title" /></label>
+    <label>Категория <select asp-for="CategoryId" asp-items="ViewBag.Categories"></select></label>
+    <label>Цел <select asp-for="TopicGroupId" asp-items="ViewBag.TopicGroups"></select></label>
+    <label>Калории <input asp-for="NumericValue" /></label>
+    <label class="wide">Кратко описание <input asp-for="ShortDescription" /></label>
+    <label class="wide">Подробности <textarea asp-for="Details"></textarea></label>
+    <label>Основна информация <input asp-for="MainInfo" /></label>
+    <label>Допълнителна информация <input asp-for="SecondaryInfo" /></label>
+    <label>Оценка <input asp-for="Rating" /></label>
+    <label>Етикет <input asp-for="Tag" /></label>
+    <label class="check"><input asp-for="IsFeatured" /> Избрано</label>
+    <label class="check"><input asp-for="IsAccessible" /> Достъпно</label>
+</div>
+<button class="primary" type="submit">Запази</button>
+<a class="secondary" asp-action="Index">Назад</a>

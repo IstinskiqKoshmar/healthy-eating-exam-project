@@ -1,0 +1,11 @@
+@model IReadOnlyList<Category>
+@{
+    ViewData["Title"] = "Категории";
+}
+<section class="page-head compact"><div class="eyebrow">Категории</div><h1>Категории</h1><p>Основни групи в приложението.</p></section>
+<section class="content-wrap"><div class="card-grid">
+@foreach (var category in Model)
+{
+    <article class="info-card"><div class="image-tile">@category.Icon @category.Name</div><h3>@category.Name</h3><p>@category.Description</p><div class="price"><span>@category.CatalogItems.Count записа</span><a asp-controller="Home" asp-action="Search" asp-route-categoryId="@category.Id">Разгледай</a></div></article>
+}
+</div></section>

@@ -1,0 +1,3 @@
+@model SavedPlan
+@{ ViewData["Title"] = "Запазено"; }
+<section class="success-page"><div class="success-icon">✓</div><h1>Записът е запазен</h1><p>Код <strong>@Model.PlanCode</strong> за <strong>@Model.CatalogItem.Title</strong>.</p><a class="primary" asp-action="Index">Към запазени</a><a class="secondary" asp-controller="Home" asp-action="Index">Начало</a></section>

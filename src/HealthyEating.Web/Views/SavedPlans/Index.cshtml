@@ -1,0 +1,6 @@
+@model IReadOnlyList<SavedPlan>
+@{ ViewData["Title"] = "Запазени"; }
+<section class="page-head compact"><div class="eyebrow">Личен списък</div><h1>Запазени храни</h1><p>Планирани и любими записи.</p><a class="primary" asp-action="Create">Добави ръчно</a></section>
+<section class="content-wrap"><div class="table-wrap"><table><thead><tr><th>Код</th><th>Запис</th><th>Потребител</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
+@foreach (var plan in Model) { <tr><td>@plan.PlanCode</td><td><strong>@plan.CatalogItem.Title</strong><small>@plan.CatalogItem.TopicGroup.Name</small></td><td>@plan.VisitorName<small>@plan.Email</small></td><td>@plan.PlannedDate.ToString("dd.MM.yyyy")</td><td><span class="pill">@plan.Status</span></td><td class="actions"><a asp-action="Details" asp-route-id="@plan.Id">Детайли</a><a asp-action="Delete" asp-route-id="@plan.Id">Изтриване</a></td></tr> }
+</tbody></table></div></section>
